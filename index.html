@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green Gateway · Azerbaijan Pass</title>
+  <meta name="claude:search" content="A concept travel booking website for international visitors to Azerbaijan. Visitors compare bundled passes that combine a flight, airport bus, train to Gabala, stays and local experiences, customise one with live pricing, check out with a simulated payment and follow the journey with automatic rebooking after a delay. Forest-green styling with transit-map route lines, like a rail operator's booking site. Also called the Azerbaijan Pass or Green Gateway prototype.">
+  <meta name="description" content="Prototype of the Green Gateway Azerbaijan Pass: one booking for your AZAL flight, the airport bus, the train to Gabala and a stay with local hosts.">
+  <meta name="theme-color" content="#123326">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231E5641'/%3E%3Cpath d='M9 24v-9a7 7 0 0 1 14 0v9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='%23E0A43A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="proto-bar" id="protoBar" role="note">
+    <div class="container proto-bar__inner">
+      <p><strong>Concept prototype.</strong> Prices, timetables and partner services are illustrative. No real bookings or payments.</p>
+      <button class="proto-bar__close" type="button" data-action="hide-proto" aria-label="Hide prototype notice">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#home" aria-label="Green Gateway home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 24v-9a7 7 0 0 1 14 0v9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="24" r="2.6" fill="#E0A43A"/></svg>
+        <span class="brand__text"><span class="brand__name">Green Gateway</span><span class="brand__sub">Azerbaijan Pass</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <a href="#passes" data-nav="passes">Passes</a>
+        <a href="#discover" data-nav="discover">Discover Gabala</a>
+        <a href="#trip" data-nav="trip">My trip</a>
+        <a href="#partners" data-nav="partners">Partner view</a>
+      </nav>
+
+      <div class="header-tools">
+        <label class="currency">
+          <span class="sr-only">Currency</span>
+          <select id="currencySelect" aria-label="Currency">
+            <option value="AZN">AZN</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+          </select>
+        </label>
+        <button class="cart-btn" type="button" data-action="open-cart" aria-label="Open cart">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="cart-btn__label">Cart</span>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+        <button class="menu-btn" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#passes" data-nav="passes">Passes</a>
+      <a href="#discover" data-nav="discover">Discover Gabala</a>
+      <a href="#trip" data-nav="trip">My trip</a>
+      <a href="#partners" data-nav="partners">Partner view</a>
+      <a href="#cart" data-nav="cart">Cart</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ HOME ============ -->
+    <section class="page" data-page="home" aria-labelledby="heroTitle">
+      <div class="hero">
+        <img class="hero__img" src="assets/img/hero-forest-trail.jpg" alt="Hikers on an autumn forest trail in the Caucasus foothills">
+        <div class="hero__scrim"></div>
+        <div class="container hero__content">
+          <p class="hero__kicker">Baku to Gabala pilot corridor</p>
+          <h1 class="hero__title" id="heroTitle">From runway to railway to forest, on one ticket.</h1>
+          <p class="hero__lead">The Azerbaijan Pass puts your AZAL flight, the airport bus, the train to Gabala and a stay with local hosts into one booking, with one QR code for the whole journey.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#passes">Compare passes</a>
+            <a class="btn btn--light btn--lg" href="#build-flight-to-forest">Build the Flight to Forest pass</a>
+          </div>
+        </div>
+        <form class="planner container" id="plannerForm" aria-label="Plan your trip">
+          <div class="planner__field">
+            <label for="pFrom">Flying from</label>
+            <select id="pFrom" name="from"></select>
+          </div>
+          <div class="planner__field">
+            <label for="pDate">Arrival in Baku</label>
+            <input id="pDate" name="date" type="date" required>
+          </div>
+          <div class="planner__field">
+            <label for="pAdults">Travellers</label>
+            <select id="pAdults" name="adults">
+              <option value="1">1 adult</option>
+              <option value="2" selected>2 adults</option>
+              <option value="3">3 adults</option>
+              <option value="4">4 adults</option>
+              <option value="5">5 adults</option>
+              <option value="6">6 adults</option>
+            </select>
+          </div>
+          <div class="planner__field">
+            <label for="pNights">Nights outside Baku</label>
+            <select id="pNights" name="nights">
+              <option value="0">None, Baku only</option>
+              <option value="1">1 night</option>
+              <option value="2" selected>2 nights</option>
+              <option value="3">3 nights</option>
+              <option value="4">4 nights</option>
+              <option value="5">5 nights</option>
+              <option value="7">7 nights</option>
+            </select>
+          </div>
+          <button class="btn btn--primary planner__submit" type="submit">Show my passes</button>
+        </form>
+      </div>
+
+      <section class="section route-section" aria-labelledby="routeTitle">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="routeTitle">One booking covers every leg</h2>
+            <p class="section-lead">Select a stop to see what happens there. Times are a sample arrival from Istanbul.</p>
+          </div>
+          <div class="route-board" id="routeBoard"></div>
+        </div>
+      </section>
+
+      <section class="section section--tint" aria-labelledby="passesTitle">
+        <div class="container">
+          <div class="section-head section-head--split">
+            <div>
+              <h2 class="section-title" id="passesTitle">Five passes, one way to pay</h2>
+              <p class="section-lead">Pick a starting point, then add or remove anything before you pay.</p>
+            </div>
+            <a class="btn btn--secondary" href="#passes">Compare all passes</a>
+          </div>
+          <div class="pass-rail" id="homePasses"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="stepsTitle">
+        <div class="container steps-wrap">
+          <h2 class="section-title" id="stepsTitle">How the pass works</h2>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3>Choose a pass</h3>
+              <p>Start from a city pass, a rail pass or a full flight-to-forest trip.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3>Make it yours</h3>
+              <p>Change the train class, the stay and the experiences. The price updates as you go.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3>Travel on one QR code</h3>
+              <p>Show the same code on the bus, at the train gate and to your host. Your eSIM is ready when you land.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--dark" aria-labelledby="protectTitle">
+        <div class="container protect">
+          <div class="protect__copy">
+            <h2 class="section-title" id="protectTitle">If your flight is late, your train moves with you</h2>
+            <p>Every leg in a pass is linked. When a delay breaks a connection, the platform rebooks the next bus and train and tells your host, without a phone call or a new ticket.</p>
+            <ul class="tick-list tick-list--light">
+              <li>Rebooking on the next train at no extra cost</li>
+              <li>Live alerts in English, Azerbaijani and Russian</li>
+              <li>Alternatives if the last train has gone</li>
+            </ul>
+            <a class="btn btn--light" href="#trip">Try it in My trip</a>
+          </div>
+          <div class="protect__demo" aria-hidden="true">
+            <div class="phone">
+              <div class="phone__bar"><span>11:02</span><span>Green Gateway</span></div>
+              <div class="alert-card">
+                <div class="alert-card__head"><svg class="icon"><use href="#i-refresh"/></svg> Connection updated</div>
+                <p>Flight J2 078 now lands at 12:25. You are booked on the <strong>16:20 train</strong> to Gabala instead of 12:40.</p>
+                <div class="mini-legs">
+                  <span class="mini-leg mini-leg--flight"><svg class="icon"><use href="#i-plane"/></svg>12:25</span>
+                  <span class="mini-leg mini-leg--bus"><svg class="icon"><use href="#i-bus"/></svg>13:20</span>
+                  <span class="mini-leg mini-leg--rail"><svg class="icon"><use href="#i-train"/></svg>16:20</span>
+                </div>
+              </div>
+              <div class="phone__note">Your host in Lekit knows you will now arrive at 20:40.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="gabalaTitle">
+        <div class="container gabala">
+          <div class="gabala__mosaic">
+            <img src="assets/img/gabala-waterfall.jpg" alt="Waterfall in the forest near Gabala">
+            <img src="assets/img/mountain-beehives.jpg" alt="Beehives on a mountain meadow">
+            <img src="assets/img/gabala-chalets.jpg" alt="Wooden chalets below forested mountains">
+          </div>
+          <div class="gabala__copy">
+            <h2 class="section-title" id="gabalaTitle">Gabala, the first stop on the line</h2>
+            <p>Forest trails, mountain meadows and villages such as Lekit and Aghali, which the FAO has recognised for sustainable rural development. Book walks, food and stays run by local people, then add more of Azerbaijan as new regions join.</p>
+            <dl class="facts">
+              <div><dt>Train from Baku</dt><dd>about 3 h 40 min</dd></div>
+              <div><dt>Experiences</dt><dd id="expCount">8 to choose from</dd></div>
+              <div><dt>Hosts</dt><dd>village guesthouses and eco-lodges</dd></div>
+            </dl>
+            <a class="btn btn--primary" href="#discover">Explore Gabala</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tint" aria-labelledby="impactTitle">
+        <div class="container impact">
+          <div>
+            <h2 class="section-title" id="impactTitle">See the footprint of each trip</h2>
+            <p class="section-lead">Each booking shows an estimate of the CO₂e of the ground journey and how much of your spend stays with local businesses.</p>
+            <div class="compare-bars" role="img" aria-label="Estimated CO2e per person, Baku to Gabala and back: about 17 kilograms by train and bus, about 58 kilograms by private car.">
+              <div class="compare-bars__row">
+                <span>Train and bus</span>
+                <div class="compare-bars__track"><div class="compare-bars__fill compare-bars__fill--green" style="--w:29%"></div></div>
+                <strong>≈ 17 kg</strong>
+              </div>
+              <div class="compare-bars__row">
+                <span>Private car</span>
+                <div class="compare-bars__track"><div class="compare-bars__fill compare-bars__fill--grey" style="--w:100%"></div></div>
+                <strong>≈ 58 kg</strong>
+              </div>
+              <p class="fine">Estimated CO₂e per person, Baku to Gabala and back. Method to be agreed with partners.</p>
+            </div>
+          </div>
+          <div class="why">
+            <h3>Why this corridor</h3>
+            <dl class="why__stats">
+              <div><dt>2.57 m</dt><dd>foreign visitors in 2025</dd></div>
+              <div><dt>75.8%</dt><dd>of visitors arrive by air</dd></div>
+              <div><dt>3.8 m</dt><dd>visitors targeted for 2030 by the Tourism State Programme</dd></div>
+            </dl>
+            <p class="fine">Sources: State Statistics Committee; Tourism Development State Programme 2026–2030, as cited in the Green Gateway presentation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="nextTitle">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="nextTitle">Where the pass goes next</h2>
+            <p class="section-lead">After the Baku to Gabala pilot, the same booking model can extend to other regions as access and services allow.</p>
+          </div>
+          <div class="dest-grid" id="destGrid"></div>
+        </div>
+      </section>
+
+      <section class="section section--tint" aria-labelledby="partnersTitle">
+        <div class="container partners">
+          <div>
+            <h2 class="section-title" id="partnersTitle">Built with Azerbaijan's transport and tourism partners</h2>
+            <p class="section-lead">Each partner runs its own service. The pass connects them into one journey and one payment.</p>
+            <a class="btn btn--secondary" href="#partners">Open the partner view</a>
+          </div>
+          <ul class="partner-list">
+            <li><span class="partner-dot" style="--c:var(--flight)"></span><strong>AZAL</strong><span>Flights and booking flow</span></li>
+            <li><span class="partner-dot" style="--c:var(--bus)"></span><strong>BakuBus</strong><span>Airport bus and city buses</span></li>
+            <li><span class="partner-dot" style="--c:var(--rail)"></span><strong>ADY</strong><span>Baku to Gabala trains</span></li>
+            <li><span class="partner-dot" style="--c:var(--city)"></span><strong>Baku Metro</strong><span>City travel card</span></li>
+            <li><span class="partner-dot" style="--c:var(--explore)"></span><strong>Azerbaijan Tourism Board</strong><span>Destinations and local hosts</span></li>
+            <li class="partner-list__proposed"><span class="partner-dot" style="--c:var(--climate)"></span><strong>Proposed: AllTrails, CarbonClick</strong><span>Trail guides and climate contributions, not yet agreed</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faqTitle">
+        <div class="container faq">
+          <h2 class="section-title" id="faqTitle">Questions travellers ask</h2>
+          <div class="accordion" id="faqList"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PASSES ============ -->
+    <section class="page" data-page="passes" aria-labelledby="passesPageTitle" hidden>
+      <div class="page-head">
+        <div class="container">
+          <h1 class="page-title" id="passesPageTitle">Azerbaijan Pass</h1>
+          <p class="page-lead">Every pass is a starting point. Flights are included where they make sense, and you can switch them off if you already have one.</p>
+          <div class="toolbar">
+            <div class="seg" role="tablist" aria-label="Filter passes" id="passFilter">
+              <button role="tab" aria-selected="true" data-action="filter-pass" data-filter="all">All passes</button>
+              <button role="tab" aria-selected="false" data-action="filter-pass" data-filter="flight">With flight</button>
+              <button role="tab" aria-selected="false" data-action="filter-pass" data-filter="ground">Ground only</button>
+            </div>
+            <button class="btn btn--secondary" type="button" data-action="open-quiz">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Help me choose
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="prefill-note" id="prefillNote" hidden></div>
+        <div class="pass-grid" id="passGrid"></div>
+        <section class="compare" aria-labelledby="compareTitle">
+          <h2 class="section-title" id="compareTitle">Compare what is included</h2>
+          <div class="table-scroll" id="compareTable"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ BUILDER ============ -->
+    <section class="page" data-page="build" aria-label="Customise your pass" hidden>
+      <div class="container" id="builder"></div>
+    </section>
+
+    <!-- ============ DISCOVER ============ -->
+    <section class="page" data-page="discover" aria-labelledby="discoverTitle" hidden>
+      <div class="page-head page-head--image">
+        <img src="assets/img/gabala-river-trail.jpg" alt="" class="page-head__img">
+        <div class="container page-head__content">
+          <h1 class="page-title" id="discoverTitle">Discover Gabala</h1>
+          <p class="page-lead">Walks, food and nature run by people who live here. Add them to a pass or book them on their own.</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="toolbar toolbar--wrap">
+          <div class="seg" role="tablist" aria-label="Experience type" id="expFilter"></div>
+        </div>
+        <div class="exp-grid" id="expGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ CART ============ -->
+    <section class="page" data-page="cart" aria-labelledby="cartTitle" hidden>
+      <div class="container narrow-wide">
+        <h1 class="page-title page-title--sm" id="cartTitle">Your cart</h1>
+        <div id="cartPage"></div>
+      </div>
+    </section>
+
+    <!-- ============ CHECKOUT ============ -->
+    <section class="page" data-page="checkout" aria-labelledby="checkoutTitle" hidden>
+      <div class="container">
+        <h1 class="page-title page-title--sm" id="checkoutTitle">Checkout</h1>
+        <div id="checkout"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONFIRMATION ============ -->
+    <section class="page" data-page="confirmation" aria-labelledby="confTitle" hidden>
+      <div class="container" id="confirmation"></div>
+    </section>
+
+    <!-- ============ MY TRIP ============ -->
+    <section class="page" data-page="trip" aria-label="My trip" hidden>
+      <div class="container" id="trip"></div>
+    </section>
+
+    <!-- ============ PARTNER VIEW ============ -->
+    <section class="page" data-page="partners" aria-labelledby="partnerTitle" hidden>
+      <div class="container" id="partnerView"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="#home">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 24v-9a7 7 0 0 1 14 0v9" fill="none" stroke="#123326" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="24" r="2.6" fill="#E0A43A"/></svg>
+          <span class="brand__text"><span class="brand__name">Green Gateway</span><span class="brand__sub">Azerbaijan Pass</span></span>
+        </a>
+        <p>A concept for one connected, lower-carbon journey from Heydar Aliyev International Airport to Azerbaijan's regions.</p>
+      </div>
+      <div>
+        <h2>Travel</h2>
+        <ul>
+          <li><a href="#passes">Passes</a></li>
+          <li><a href="#discover">Discover Gabala</a></li>
+          <li><a href="#trip">My trip</a></li>
+          <li><a href="#cart">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Partners</h2>
+        <ul>
+          <li><a href="#partners">Partner view</a></li>
+          <li><button class="link-btn" type="button" data-action="open-assistant">Trip assistant</button></li>
+          <li><button class="link-btn" type="button" data-action="reset-demo">Reset demo data</button></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About this prototype</h2>
+        <p>Built from the Green Gateway presentation. No payment is taken and no data leaves your browser. Partner names other than AZCON group companies are proposals, not agreements.</p>
+        <p class="fine">Photography from the Green Gateway presentation. Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font Licence).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Cart" aria-hidden="true" tabindex="-1">
+    <div class="drawer__head">
+      <h2>Your cart</h2>
+      <button class="icon-btn" type="button" data-action="close-cart" aria-label="Close cart"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__foot" id="drawerFoot"></div>
+  </aside>
+
+  <!-- Modal -->
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <div class="modal__inner">
+      <button class="icon-btn modal__close" type="button" data-action="close-modal" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div id="modalContent"></div>
+    </div>
+  </dialog>
+
+  <!-- Assistant -->
+  <button class="assistant-fab" type="button" data-action="open-assistant" aria-label="Open trip assistant" title="Ask about your trip">
+    <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+  </button>
+  <section class="assistant" id="assistant" aria-label="Trip assistant" hidden>
+    <div class="assistant__head">
+      <div>
+        <h2>Trip assistant</h2>
+        <p>Scripted answers in this prototype</p>
+      </div>
+      <button class="icon-btn" type="button" data-action="close-assistant" aria-label="Close assistant"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="assistant__log" id="assistantLog" aria-live="polite"></div>
+    <div class="assistant__chips" id="assistantChips"></div>
+    <form class="assistant__form" id="assistantForm">
+      <label class="sr-only" for="assistantInput">Your question</label>
+      <input id="assistantInput" type="text" placeholder="Ask about trains, eSIM, delays…" autocomplete="off">
+      <button class="icon-btn icon-btn--solid" type="submit" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+    </form>
+  </section>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <defs>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+      <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol>
+      <symbol id="i-train" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1M9 15l-1-1M15 15l1-1M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5zM8 19l-2 3M16 19l2 3"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+      <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3zM12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-bird" viewBox="0 0 24 24"><path d="M16 7h.01M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20M20 7l2 .5-2 .5M10 18v3M14 17.75V21M7 18a6 6 0 0 0 3.84-10.61"/></symbol>
+      <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></symbol>
+      <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
+      <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
