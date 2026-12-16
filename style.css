@@ -215,7 +215,16 @@ dl, dd { margin: 0; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(600px, 86vh, 800px); color: #fff; background: var(--pine-900); }
-.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; }
+.hero__slides { position: absolute; inset: 0; overflow: hidden; }
+.hero__slide { position: absolute; inset: 0; }
+.hero__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* runway: AZAL aircraft sits right of the headline, fading into deep sky blue */
+.hero__slide--plane { background: #12365f; }
+.hero__slide--plane img { left: 44%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+/* forest: cross-fades in after the plane, then back */
+.hero__slide--forest { opacity: 0; animation: heroScene 16s ease-in-out infinite; }
+.hero__slide--forest img { object-position: 55% 40%; }
+@keyframes heroScene { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
 .hero__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,28,20,.84) 0%, rgba(9,28,20,.55) 42%, rgba(9,28,20,.05) 78%), linear-gradient(0deg, rgba(9,28,20,.55), transparent 40%); }
 .hero__content { position: relative; z-index: 1; padding: 96px 0 56px; }
 .hero__kicker { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: .9375rem; color: #DCEBCF; margin-bottom: 20px; }
@@ -860,6 +869,13 @@ body.fab-away .assistant-fab { opacity: 0; transform: translateY(12px); pointer-
 @media (max-width: 1020px) {
   .main-nav { display: none; }
   .menu-btn { display: grid; }
+  /* smaller screens: the photo becomes a band above the headline, so the aircraft stays visible */
+  .hero { justify-content: flex-start; min-height: 0; }
+  .hero__slides { position: relative; inset: auto; height: clamp(230px, 46vw, 440px); flex: none; }
+  .hero__slides::after { content: ""; position: absolute; inset: auto 0 0; height: 35%; background: linear-gradient(0deg, var(--pine-900), transparent); }
+  .hero__slide--plane img { left: 0; width: 100%; object-position: 40% 45%; -webkit-mask-image: none; mask-image: none; }
+  .hero__scrim { display: none; }
+  .hero__content { padding: 8px 0 48px; }
   .steps-wrap, .faq, .partners, .impact, .protect, .gabala { grid-template-columns: 1fr; gap: 36px; }
   .gabala__mosaic { height: 420px; }
   .builder, .cart-layout, .checkout, .conf-layout, .trip-layout { grid-template-columns: 1fr; }
@@ -887,8 +903,7 @@ body.fab-away .assistant-fab { opacity: 0; transform: translateY(12px); pointer-
   .cart-btn { padding: 0 12px; }
   .brand__sub { display: none; }
   .hero { min-height: 0; }
-  .hero__content { padding: 64px 0 32px; }
-  .hero__scrim { background: linear-gradient(0deg, rgba(9,28,20,.9) 10%, rgba(9,28,20,.45) 100%); }
+  .hero__content { padding: 4px 0 28px; }
   .hero__actions .btn { width: 100%; }
   .planner { grid-template-columns: 1fr 1fr; margin-bottom: 0; border-radius: var(--r-l) var(--r-l) 0 0; width: 100%; padding: 18px 16px 20px; box-shadow: none; }
   .planner__field:first-child { grid-column: 1 / -1; }

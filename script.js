@@ -116,7 +116,7 @@
       includes: ['Airport bus both ways', 'Train Baku to Gabala and back', 'Station shuttle in Gabala', '72-hour metro and bus card', '5 GB eSIM']
     },
     {
-      id: 'flight-to-forest', name: 'Flight to Forest', img: 'rail-window.jpg', discount: 0.10, badge: 'Pilot pass',
+      id: 'flight-to-forest', name: 'Flight to Forest', img: 'azal-787.jpg', discount: 0.10, badge: 'Pilot pass',
       tagline: 'Fly in, take the train and stay with a host',
       defaults: { flight: { on: true, origin: 'IST', cabin: 'econ' }, airportBus: true, metroCard: false, rail: { on: true, cls: 'econ' }, shuttle: true, stay: 'guesthouse', nights: 2, exps: ['waterfall-trail'], esim: '5gb', taxi: false, climate: true },
       includes: ['AZAL return flight', 'Airport bus and train to Gabala', '2 nights in a village guesthouse', 'Guided waterfall trail', 'eSIM and climate contribution']
