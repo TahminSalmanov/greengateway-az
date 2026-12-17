@@ -423,6 +423,17 @@ dl, dd { margin: 0; }
 .acc-trigger[aria-expanded="true"] .icon { transform: rotate(180deg); }
 .acc-panel { padding: 0 4px 22px; color: var(--ink-2); max-width: 68ch; }
 
+.app-band__inner { display: grid; grid-template-columns: minmax(0, 46rem) auto; justify-content: start; gap: 72px; align-items: center; }
+.app-band__copy > p { margin-top: 14px; color: var(--ink-2); font-size: 1.0625rem; max-width: 56ch; }
+.app-steps { list-style: none; counter-reset: appstep; display: grid; gap: 12px; margin: 24px 0 28px; }
+.app-steps li { counter-increment: appstep; display: flex; gap: 12px; align-items: center; font-weight: 500; }
+.app-steps li::before { content: counter(appstep); display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--pine); color: #fff; font-weight: 700; font-size: .875rem; }
+.app-band__actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.app-band__actions .fine { max-width: 34ch; }
+.app-band__qr { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); padding: 22px; text-align: center; }
+.app-band__qr img { width: 168px; height: 168px; display: block; margin: 0 auto; }
+.app-band__qr figcaption { margin-top: 10px; font-size: .8125rem; color: var(--muted); }
+
 /* ---------- Builder ---------- */
 .crumbs { display: flex; align-items: center; gap: 6px; margin: 28px 0 6px; font-size: .875rem; color: var(--muted); }
 .crumbs a { color: var(--muted); text-decoration: none; }
@@ -931,6 +942,9 @@ body.fab-away .assistant-fab { opacity: 0; transform: translateY(12px); pointer-
   .why__stats div { grid-template-columns: 1fr; gap: 4px; }
   .compare-bars__row { grid-template-columns: 96px 1fr 52px; font-size: .875rem; }
   .pass-grid { grid-template-columns: 1fr; }
+  .app-band__inner { grid-template-columns: 1fr; }
+  .app-band__qr { display: none; }
+  .app-band__actions .btn { width: 100%; }
   .pass-card--wide { flex-direction: column; }
   .pass-card--wide .pass-card__img { width: 100%; min-height: 0; aspect-ratio: 16/10; }
   .pass-card--wide .pass-card__body { padding: 18px; }

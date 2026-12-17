@@ -1837,6 +1837,11 @@
       case 'close-assistant': closeAssistant(); $('.assistant-fab').focus(); break;
       case 'ask': ask(t.dataset.q); break;
       case 'close-modal': closeModal(); break;
+      case 'go-android': {
+        const goApp = () => { const el = $('#androidApp'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+        if (currentPage === 'home') goApp(); else { location.hash = '#home'; setTimeout(goApp, 80); }
+        break;
+      }
       case 'reset-demo': store.clear(); location.hash = '#home'; location.reload(); break;
       default: break;
     }
@@ -1935,6 +1940,7 @@
   }
 
   /* ---------------- Init ---------------- */
+  if (APP) { const ab = $('#androidApp'); if (ab) ab.hidden = true; const fl = $('[data-action="go-android"]'); if (fl) fl.closest('li').hidden = true; }
   if (EMBED) { const pc = $('.proto-bar__close'); if (pc) pc.hidden = true; }
   else if (store.get('gg.protoHidden', false)) $('#protoBar').hidden = true;
   $('#currencySelect').value = state.currency;
