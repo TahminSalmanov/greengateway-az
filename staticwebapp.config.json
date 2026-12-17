@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "route": "/android/*", "statusCode": 404 },
+    { "route": "/.github/*", "statusCode": 404 }
+  ]
+}

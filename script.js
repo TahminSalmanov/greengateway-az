@@ -42,6 +42,8 @@
 
   /* Hosted inside a sandboxed frame (e.g. a claude.ai artifact): downloads and printing are blocked there */
   const EMBED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  /* Running inside the Green Gateway Android app (WebView): no downloads or printing, share sheet instead */
+  const APP = /GreenGatewayApp\//.test(navigator.userAgent);
 
   /* ---------------- Data (illustrative) ---------------- */
   const RATES = { AZN: 1, USD: 1 / 1.7, EUR: 1 / 1.98 };
@@ -1284,7 +1286,7 @@
           </div>
           <div class="side-card conf-actions no-print">
             <a class="btn btn--primary btn--block" href="#trip">${icon('i-pin', 'icon--sm')}Open My trip</a>
-            ${EMBED ? `<button class="btn btn--secondary btn--block" type="button" data-action="copy-itinerary">${icon('i-calendar', 'icon--sm')}Copy itinerary</button>` : `<button class="btn btn--secondary btn--block" type="button" data-action="download-ics">${icon('i-calendar', 'icon--sm')}Add to calendar</button>
+            ${EMBED || APP ? `<button class="btn btn--secondary btn--block" type="button" data-action="copy-itinerary">${icon(APP ? 'i-send' : 'i-calendar', 'icon--sm')}${APP ? 'Share itinerary' : 'Copy itinerary'}</button>` : `<button class="btn btn--secondary btn--block" type="button" data-action="download-ics">${icon('i-calendar', 'icon--sm')}Add to calendar</button>
             <button class="btn btn--secondary btn--block" type="button" data-action="print">${icon('i-print', 'icon--sm')}Print itinerary</button>`}
           </div>
           ${esim ? `<div class="side-card no-print"><h2>Your eSIM</h2><p class="muted" style="font-size:.9375rem">${ESIM[primary.esim].label}. Install it before you fly; it connects when you land in Baku.</p><button class="btn btn--secondary btn--block" style="margin-top:12px" type="button" data-action="install-esim">${icon('i-qr', 'icon--sm')}Show eSIM code</button></div>` : ''}
@@ -1327,6 +1329,7 @@
     });
     b.items.filter((i) => i.kind === 'exp').forEach((i) => lines.push(`${fmtDate(i.date)} 09:30  ${expById(i.expId).name}`));
     const text = lines.join('\n');
+    if (APP && window.GGAndroid && typeof window.GGAndroid.share === 'function') { window.GGAndroid.share(text); return; }
     try {
       navigator.clipboard.writeText(text).then(() => toast('Itinerary copied'), () => toast('Copying is not available here'));
     } catch (e) { toast('Copying is not available here'); }
@@ -1913,6 +1916,15 @@
   $('#cartDrawer').addEventListener('click', (e) => { if (e.target.closest('a[href]')) closeCart(); });
   window.addEventListener('hashchange', () => route());
   window.addEventListener('resize', () => { if (window.innerWidth > 1020) closeMenu(); });
+
+  /* Android back button: close whatever is open on top before going back a screen */
+  window.__ggBack = () => {
+    if (modal.open) { closeModal(); return true; }
+    if ($('#cartDrawer').classList.contains('is-open')) { closeCart(); return true; }
+    if (!$('#assistant').hidden) { closeAssistant(); return true; }
+    if (!$('#mobileNav').hidden) { closeMenu(); return true; }
+    return false;
+  };
 
   /* keep the assistant button clear of the hero planner */
   if ('IntersectionObserver' in window) {

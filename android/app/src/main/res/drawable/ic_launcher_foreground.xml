@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Green Gateway arch mark (32-unit logo scaled into the 66dp safe zone) -->
+    <group
+        android:translateX="27"
+        android:translateY="28"
+        android:scaleX="1.6875"
+        android:scaleY="1.6875">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M9,24v-9a7,7 0,0 1,14 0v9"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="3" />
+        <path
+            android:fillColor="#E0A43A"
+            android:pathData="M20.4,24a2.6,2.6 0,1 0,5.2 0a2.6,2.6 0,1 0,-5.2 0z" />
+    </group>
+</vector>

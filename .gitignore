@@ -1,0 +1,6 @@
+# Android build output (the website files are copied into the app at build time)
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
